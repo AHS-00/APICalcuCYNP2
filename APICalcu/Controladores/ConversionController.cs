@@ -1,4 +1,4 @@
-using APICalcu.Modelos;
+﻿using APICalcu.Modelos;
 using APICalcu.Repositorios;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,12 +10,12 @@ namespace APICalcu.Controladores
     /// </summary>
     [Route("api/[controller]")]
     [ApiController]
-    public class ConversionesController : ControllerBase
+    public class ConversionController : ControllerBase
     {
-        private readonly ConversionesRepository _repository;
-        private readonly ILogger<ConversionesController> _logger;
+        private readonly ConversionRepository _repository;
+        private readonly ILogger<ConversionController> _logger;
 
-        public ConversionesController(ConversionesRepository repository, ILogger<ConversionesController> logger)
+        public ConversionController(ConversionRepository repository, ILogger<ConversionController> logger)
         {
             _repository = repository;
             _logger = logger;
@@ -89,7 +89,7 @@ namespace APICalcu.Controladores
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error no controlado en ConversionesController.");
+                _logger.LogError(ex, "Error no controlado en ConversionController.");
                 return StatusCode(StatusCodes.Status500InternalServerError,
                     new { mensaje = "Ocurrió un error interno al realizar la conversión." });
             }
