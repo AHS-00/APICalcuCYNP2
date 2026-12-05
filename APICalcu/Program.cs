@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using APICalcu;
 using APICalcu.Repositorios;
 using Microsoft.EntityFrameworkCore;
@@ -9,8 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(opciones =>
     opciones.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddScoped<HistorialConversionesRepository>();
-builder.Services.AddScoped<ConversionesRepository>();
+builder.Services.AddScoped<HistorialConversionRepository>();
+builder.Services.AddScoped<ConversionRepository>();
 builder.Services.AddControllers();
 
 // Configuración de OpenAPI / Swagger con los comentarios XML de los controladores
