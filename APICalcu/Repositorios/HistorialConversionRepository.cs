@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using APICalcu.Modelos;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -10,12 +10,12 @@ namespace APICalcu.Repositorios
     /// Cada metodo ejecuta un procedimiento almacenado; los errores se registran
     /// en el log y se relanzan para que el controlador responda al cliente.
     /// </summary>
-    public class HistorialConversionesRepository
+    public class HistorialConversionRepository
     {
         private readonly AppDbContext _contexto;
-        private readonly ILogger<HistorialConversionesRepository> _logger;
+        private readonly ILogger<HistorialConversionRepository> _logger;
 
-        public HistorialConversionesRepository(AppDbContext contexto, ILogger<HistorialConversionesRepository> logger)
+        public HistorialConversionRepository(AppDbContext contexto, ILogger<HistorialConversionRepository> logger)
         {
             _contexto = contexto;
             _logger = logger;
