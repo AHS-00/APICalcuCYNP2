@@ -1,4 +1,4 @@
-using APICalcu.Modelos;
+﻿using APICalcu.Modelos;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,16 +10,16 @@ namespace APICalcu.Repositorios
     /// Si el valor no es valido para la base de origen, la funcion SQL devuelve NULL
     /// y este repositorio devuelve null.
     /// </summary>
-    public class ConversionesRepository
+    public class ConversionRepository
     {
         private readonly AppDbContext _contexto;
-        private readonly HistorialConversionesRepository _historialRepository;
-        private readonly ILogger<ConversionesRepository> _logger;
+        private readonly HistorialConversionRepository _historialRepository;
+        private readonly ILogger<ConversionRepository> _logger;
 
-        public ConversionesRepository(
+        public ConversionRepository(
             AppDbContext contexto,
-            HistorialConversionesRepository historialRepository,
-            ILogger<ConversionesRepository> logger)
+            HistorialConversionRepository historialRepository,
+            ILogger<ConversionRepository> logger)
         {
             _contexto = contexto;
             _historialRepository = historialRepository;
