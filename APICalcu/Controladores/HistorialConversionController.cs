@@ -1,4 +1,4 @@
-using APICalcu.Modelos;
+﻿using APICalcu.Modelos;
 using APICalcu.Repositorios;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
@@ -10,17 +10,17 @@ namespace APICalcu.Controladores
     /// </summary>
     [Route("api/[controller]")]
     [ApiController]
-    public class HistorialConversionesController : ControllerBase
+    public class HistorialConversionController : ControllerBase
     {
         /// <summary>Numero de error que SQL Server asigna a los RAISERROR con mensaje propio.</summary>
         private const int ErrorDeNegocioSql = 50000;
 
-        private readonly HistorialConversionesRepository _repository;
-        private readonly ILogger<HistorialConversionesController> _logger;
+        private readonly HistorialConversionRepository _repository;
+        private readonly ILogger<HistorialConversionController> _logger;
 
-        public HistorialConversionesController(
-            HistorialConversionesRepository repository,
-            ILogger<HistorialConversionesController> logger)
+        public HistorialConversionController(
+            HistorialConversionRepository repository,
+            ILogger<HistorialConversionController> logger)
         {
             _repository = repository;
             _logger = logger;
@@ -145,7 +145,7 @@ namespace APICalcu.Controladores
                 return BadRequest(new { mensaje = sqlEx.Message });
             }
 
-            _logger.LogError(ex, "Error no controlado en HistorialConversionesController.");
+            _logger.LogError(ex, "Error no controlado en HistorialConversionController.");
             return StatusCode(StatusCodes.Status500InternalServerError,
                 new { mensaje = "Ocurrió un error interno al procesar la solicitud." });
         }
